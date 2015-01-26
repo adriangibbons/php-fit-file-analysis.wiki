@@ -1,4 +1,17 @@
-### Why isn't there altitude/elevation data in my FIT file?
+Below are the following FAQs:
+* What is a FIT file?
+* Why isn't there altitude/elevation data in my FIT file?
+* Which Devices and Sensors has php-FIT-File-Reader been tested with?
+* Where are my FIT files?
+
+###What is a FIT file?
+FIT or Flexible and Interoperable Data Transfer is a file format used for GPS tracks and routes. It is used by newer Garmin fitness GPS devices, including the Edge and Forerunner series, which are popular with cyclists and runners.
+
+The FIT format is similar to Garmin's Training Center XML (.TCX) file format, which extends the GPS Exchange Format (.GPX). It enables sensor data (such as heart rate, cadence, and power) to be captured along with GPS location and time information; as well as providing summary information for an activity and its related sessions and laps.
+
+FIT files are binary-encoded rather than being bloated XML-like ASCII documents. This means that they have a much smaller file size, but are not human-readable with a text editor such as Notepad. For example, a FIT file of 250Kb may have an equivalent TCX file of approximately 5Mb. This enables them to be uploaded to websites such as Garmin Connect, Strava, MapMyRide, Runkeeper, etc relatively quickly.
+
+###Why isn't there altitude/elevation data in my FIT file?
 Not all devices record altitude/elevation data, so it may not be present in a FIT file.
 
 For example, [Garmin's Forerunner 10 and 15 GPS watches do not record or display elevation](https://support.garmin.com/support/searchSupport/case.faces?caseId=%7Bbba24c70-868e-11e2-65d0-000000000000%7D). Instead, when an activity is uploaded to Garmin Connect, altitude/elevation data is looked-up for each GPS position in the file and an elevation profile is generated. To mimic this behaviour [Google's Elevation API](https://developers.google.com/maps/documentation/elevation/) can be used to achieve the same effect.
