@@ -5,7 +5,6 @@ Below are the following FAQs:
 3. Which Devices and Sensors has php-FIT-File-Reader been tested with?
 4. Where are my FIT files?
 5. Why aren't all Messages and Fields identified in 'profile.xls' (from the FIT SDK) included?
-6. Why am I getting the error message, "Fatal error: Allowed memory size of X bytes exhausted (tried to allocate Y) in php-FIT-File-Reader.php on line Z"?
 
 ###1. What is a FIT file?
 FIT or Flexible and Interoperable Data Transfer is a file format used for GPS tracks and routes. It is used by newer Garmin fitness GPS devices, including the Edge and Forerunner series, which are popular with cyclists and runners.
@@ -42,6 +41,3 @@ You may find your FIT files in one of two locations:
 
 ###5. Why aren't all Messages and Fields identified in 'profile.xls' (from the FIT SDK) included?
 After analysing FIT files from various Garmin devices, only the FIT Messages and Fields that have actually been observed (and thought to be most useful) have been defined within `$data_mesg_info[]`. Messages not defined within `$data_mesg_info[]` are dropped silently and should not create an error, however they will not be available in `data_mesgs[]`. If there are Messages and/or Fields, which would be useful to include in the class, then they can be added in a future release.
-
-###6. Why am I getting the error message, "Fatal error: Allowed memory size of X bytes exhausted (tried to allocate Y) in php-FIT-File-Reader.php on line Z"?
-The error is a result of the PHP script trying to access more memory than has been configured in the [php.ini](http://php.net/manual/en/ini.core.php#ini.memory-limit) file. To address the issue, either set `memory_limit` to '-1' (no limit) or something that will work with your script, for example '256M'. This error is most likely to be encountered whilst a FIT file is read into an array (and reversed etc), particularly if it contains a lot data. A future release may enable a lower `memory_limit` to be set in php.ini
