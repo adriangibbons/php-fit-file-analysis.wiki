@@ -23,6 +23,7 @@ To check whether altitude/elevation data is contained in a FIT file, you can use
 ###3. Which Devices and Sensors has php-FIT-File-Reader been tested with?
 **Devices**
 * Garmin Edge 500
+* Garmin Fenix 2
 * Garmin Forerunner 110
 * Garmin Forerunner 310XT
 * Garmin Forerunner 910XT
