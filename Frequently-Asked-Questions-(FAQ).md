@@ -2,7 +2,7 @@ Below are the following FAQs:
 
 1. What is a FIT file?
 2. Why isn't there altitude/elevation data in my FIT file?
-3. Which Devices and Sensors has php-FIT-File-Reader been tested with?
+3. Which Devices and Sensors has php-FIT-File-Analysis been tested with?
 4. Where are my FIT files?
 5. Why aren't all Messages and Fields identified in 'profile.xls' (from the FIT SDK) included?
 
@@ -20,7 +20,7 @@ For example, [Garmin's Forerunner 10 and 15 GPS watches do not record or display
 
 To check whether altitude/elevation data is contained in a FIT file, you can use the phpFITFileReader's `show_debug()` function and see which fields are present in **record** messages.
 
-###3. Which Devices and Sensors has php-FIT-File-Reader been tested with?
+###3. Which Devices and Sensors has php-FIT-File-Analysis been tested with?
 **Devices**
 * Garmin Edge 500
 * Garmin Fenix 2
