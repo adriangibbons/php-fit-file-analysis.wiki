@@ -41,6 +41,8 @@ You may find your FIT files in one of two locations:
 * On the GPS device in the folder Garmin > Activities (plug it into your computer using a USB cable).
 * C:\ drive > Users > Username > Application Data > Garmin > Devices > Device Number > Activities.
 
+Alternatively, if you have uploaded to a site like [Garmin Connect](https://connect.garmin.com), you could Export Original and save the file to disk.
+
 ###5. Why aren't all Messages and Fields identified in 'profile.xls' (from the FIT SDK) included?
 After analysing FIT files from various Garmin devices, only the FIT Messages and Fields that have actually been observed (and thought to be most useful) have been defined within `$data_mesg_info[]`. Messages not defined within `$data_mesg_info[]` are dropped silently and should not create an error, however they will not be available in `data_mesgs[]`. Sometimes global message types are contained in files that are not defined in the FIT standard documentation (e.g. message numbers 22 and 79). If there are Messages and/or Fields, which would be useful to include in the class, then they can be added in a future release.
 
