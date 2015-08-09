@@ -5,6 +5,7 @@ Below are the following FAQs:
 3. Which Devices and Sensors has php-FIT-File-Analysis been tested with?
 4. Where are my FIT files?
 5. Why aren't all Messages and Fields identified in 'profile.xls' (from the FIT SDK) included?
+6. Why is the `power_metrics()` function taking so long?
 
 ###1. What is a FIT file?
 FIT or Flexible and Interoperable Data Transfer is a file format used for GPS tracks and routes. It is used by newer Garmin fitness GPS devices, including the Edge and Forerunner series, which are popular with cyclists and runners.
@@ -41,4 +42,10 @@ You may find your FIT files in one of two locations:
 * C:\ drive > Users > Username > Application Data > Garmin > Devices > Device Number > Activities.
 
 ###5. Why aren't all Messages and Fields identified in 'profile.xls' (from the FIT SDK) included?
-After analysing FIT files from various Garmin devices, only the FIT Messages and Fields that have actually been observed (and thought to be most useful) have been defined within `$data_mesg_info[]`. Messages not defined within `$data_mesg_info[]` are dropped silently and should not create an error, however they will not be available in `data_mesgs[]`. If there are Messages and/or Fields, which would be useful to include in the class, then they can be added in a future release.
+After analysing FIT files from various Garmin devices, only the FIT Messages and Fields that have actually been observed (and thought to be most useful) have been defined within `$data_mesg_info[]`. Messages not defined within `$data_mesg_info[]` are dropped silently and should not create an error, however they will not be available in `data_mesgs[]`. Sometimes global message types are contained in files that are not defined in the FIT standard documentation (e.g. message numbers 22 and 79). If there are Messages and/or Fields, which would be useful to include in the class, then they can be added in a future release.
+
+###6. Why is the power_metrics() function taking so long?
+Chances are you have a large data set and do not have the [PHP Trader PECL extension](http://php.net/manual/en/ref.trader.php) installed on your server. A 3 hour bike ride recording data every second will contain over 10,000 data points. If the PHP Trader extension is not available, then the class will use its own Simple Moving Average algorithm, `sma()`, which will create rolling averages for the data set and may require a few seconds to complete. The PHP Trader extension is much quicker at performing these calculations (probably because it is compiled C code!) and certainly the preferred method if you are able to install it on the server. You can use the following PHP code to test if the extension is available:
+```php
+<?php echo extension_loaded('trader') ? 'PHP Trader installed' : 'PHP Trader NOT installed'; ?>
+```
