@@ -1,3 +1,3 @@
-##Using php-FIT-File-Analysis?
+##Using phpFITFileAnalysis?
 
 Add a link to your site / page here!
