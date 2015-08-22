@@ -47,7 +47,11 @@ Alternatively, if you have uploaded to a site like [Garmin Connect](https://conn
 After analysing FIT files from various Garmin devices, only the FIT Messages and Fields that have actually been observed (and thought to be most useful) have been defined within `$data_mesg_info[]`. Messages not defined within `$data_mesg_info[]` are dropped silently and should not create an error, however they will not be available in `data_mesgs[]`. Sometimes global message types are contained in files that are not defined in the FIT standard documentation (e.g. message numbers 22 and 79). If there are Messages and/or Fields, which would be useful to include in the class, then they can be added in a future release.
 
 ###6. Why is the power_metrics() function taking so long?
-Chances are you have a large data set and do not have the [PHP Trader PECL extension](http://php.net/manual/en/ref.trader.php) installed on your server. A 3 hour bike ride recording data every second will contain over 10,000 data points. If the PHP Trader extension is not available, then the class will use its own Simple Moving Average algorithm, `sma()`, which will create rolling averages for the data set and may require a few seconds to complete. The PHP Trader extension is much quicker at performing these calculations (probably because it is compiled C code!) and certainly the preferred method if you are able to install it on the server. You can use the following PHP code to test if the extension is available:
+Chances are you have a large data set and do not have the [PHP Trader PECL extension](http://php.net/manual/en/ref.trader.php) installed on your server. A 3 hour bike ride recording data every second will contain over 10,000 data points. If the PHP Trader extension is not available, then the class will use its own Simple Moving Average algorithm, `sma()`, which will create rolling averages for the data set and may require a while to complete.
+
+Refer to [issue #16](https://github.com/adriangibbons/php-FIT-File-Analysis/issues/16) for some stats.
+
+The PHP Trader extension is much quicker at performing these calculations (probably because it is compiled C code!) and certainly the preferred method if you are able to install it on the server. You can use the following PHP code to test if the extension is available:
 ```php
 <?php echo extension_loaded('trader') ? 'PHP Trader installed' : 'PHP Trader NOT installed'; ?>
 ```
