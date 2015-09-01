@@ -23,9 +23,11 @@ To check whether altitude/elevation data is contained in a FIT file, you can use
 
 ###3. Which Devices and Sensors has phpFITFileAnalysis been tested with?
 **Devices**
+* Garmin Edge 1000
 * Garmin Edge 500
 * Garmin Fenix 2
 * Garmin Forerunner 110
+* Garmin Forerunner 225
 * Garmin Forerunner 310XT
 * Garmin Forerunner 910XT
 
@@ -33,6 +35,8 @@ To check whether altitude/elevation data is contained in a FIT file, you can use
 * Garmin Cadence and Speed
 * Garmin Foot Pod (cadence)
 * Garmin Heart Rate Strap (soft material version)
+* Mio Optical Heart Rate sensor (built into Garmin Forerunner 225)
+* Shimano D-Fly Data Management system (Transmit Di2 gear data to cycling computers)
 * Stages Power Meter
 If you have a different device or sensor and would like to submit a file for testing, please get in touch or create an issue on the GitHub project page!
 
@@ -49,7 +53,7 @@ After analysing FIT files from various Garmin devices, only the FIT Messages and
 ###6. Why is the power_metrics() function taking so long?
 Chances are you have a large data set and do not have the [PHP Trader PECL extension](http://php.net/manual/en/ref.trader.php) installed on your server. A 3 hour bike ride recording data every second will contain over 10,000 data points. If the PHP Trader extension is not available, then the class will use its own Simple Moving Average algorithm, `sma()`, which will create rolling averages for the data set and may require a while to complete.
 
-Refer to [issue #16](https://github.com/adriangibbons/phpFITFileAnalysis/issues/16) for some stats.
+Refer to [issue #16](https://github.com/adriangibbons/php-fit-file-analysis/issues/16) for some stats.
 
 The PHP Trader extension is much quicker at performing these calculations (probably because it is compiled C code!) and certainly the preferred method if you are able to install it on the server. You can use the following PHP code to test if the extension is available:
 ```php
