@@ -36,7 +36,7 @@ To check whether altitude/elevation data is contained in a FIT file, you can use
 * Garmin Foot Pod (cadence)
 * Garmin Heart Rate Strap (soft material version)
 * Mio Optical Heart Rate sensor (built into Garmin Forerunner 225)
-* Shimano D-Fly Data Management system (Transmit Di2 gear data to cycling computers)
+* Shimano D-Fly Data Management system (transmit Di2 gear data to cycling computers)
 * Stages Power Meter
 If you have a different device or sensor and would like to submit a file for testing, please get in touch or create an issue on the GitHub project page!
 
